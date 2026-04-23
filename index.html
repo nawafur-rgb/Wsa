@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة الأستاذ نواف البدراني</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-badge">ن</div>
+        <div>
+          <h1>منصة الأستاذ نواف البدراني</h1>
+          <p>مدرسة الراجحية المتوسطة والثانوية</p>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-link active" data-section="dashboard">لوحة التحكم</button>
+        <button class="nav-link" data-section="students">الطلاب</button>
+        <button class="nav-link" data-section="curricula">المناهج</button>
+        <button class="nav-link" data-section="exercises">التمارين</button>
+        <button class="nav-link" data-section="reports">التقارير</button>
+        <button class="nav-link" data-section="settings">الإعدادات</button>
+      </nav>
+
+      <div class="sidebar-card">
+        <h3>مزايا النسخة</h3>
+        <ul>
+          <li>إضافة وتعديل وحذف الطلاب</li>
+          <li>إدارة المناهج والوحدات</li>
+          <li>توليد تمارين من نفس المنهج</li>
+          <li>حفظ تلقائي داخل المتصفح</li>
+          <li>تصدير واستيراد نسخة احتياطية</li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h2 id="sectionTitle">لوحة التحكم</h2>
+          <p id="sectionSubtitle">نظرة عامة على بيانات المنصة والأداء التعليمي</p>
+        </div>
+        <div class="topbar-actions">
+          <button id="seedDataBtn" class="btn btn-secondary">إضافة بيانات تجريبية</button>
+          <button id="exportBtn" class="btn btn-outline">تصدير البيانات</button>
+          <label class="btn btn-outline file-btn">
+            استيراد البيانات
+            <input id="importInput" type="file" accept="application/json" hidden />
+          </label>
+        </div>
+      </header>
+
+      <section id="dashboard" class="section active">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span>عدد الطلاب</span>
+            <strong id="studentsCount">0</strong>
+          </div>
+          <div class="stat-card">
+            <span>عدد المناهج</span>
+            <strong id="curriculaCount">0</strong>
+          </div>
+          <div class="stat-card">
+            <span>التمارين المولدة</span>
+            <strong id="exercisesCount">0</strong>
+          </div>
+          <div class="stat-card">
+            <span>متوسط الدرجات</span>
+            <strong id="averageScore">0%</strong>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="card-head">
+              <h3>آخر الطلاب المضافين</h3>
+            </div>
+            <div id="latestStudents" class="stack-list empty-state-inline">لا يوجد طلاب حتى الآن</div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>أحدث المناهج</h3>
+            </div>
+            <div id="latestCurricula" class="stack-list empty-state-inline">لا توجد مناهج حتى الآن</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="students" class="section">
+        <div class="content-grid two-columns">
+          <div class="card">
+            <div class="card-head">
+              <h3>إضافة / تعديل طالب</h3>
+              <span class="badge">إدارة كاملة</span>
+            </div>
+            <form id="studentForm" class="form-grid">
+              <input type="hidden" id="studentId" />
+              <div class="field">
+                <label for="studentName">اسم الطالب</label>
+                <input id="studentName" type="text" placeholder="مثال: أحمد محمد" required />
+              </div>
+              <div class="field">
+                <label for="studentGrade">الصف</label>
+                <select id="studentGrade" required>
+                  <option value="">اختر الصف</option>
+                  <option>الأول المتوسط</option>
+                  <option>الثاني المتوسط</option>
+                  <option>الثالث المتوسط</option>
+                  <option>الأول الثانوي</option>
+                  <option>الثاني الثانوي</option>
+                  <option>الثالث الثانوي</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="studentLevel">المستوى</label>
+                <select id="studentLevel" required>
+                  <option value="">اختر المستوى</option>
+                  <option>ممتاز</option>
+                  <option>جيد جدًا</option>
+                  <option>جيد</option>
+                  <option>يحتاج متابعة</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="studentScore">الدرجة الحالية</label>
+                <input id="studentScore" type="number" min="0" max="100" placeholder="من 100" required />
+              </div>
+              <div class="field full-span">
+                <label for="studentNotes">ملاحظات</label>
+                <textarea id="studentNotes" rows="4" placeholder="ملاحظات عن الطالب، نقاط القوة، ما يحتاجه..."></textarea>
+              </div>
+              <div class="form-actions full-span">
+                <button type="submit" class="btn btn-primary">حفظ الطالب</button>
+                <button type="button" id="resetStudentForm" class="btn btn-secondary">تفريغ النموذج</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>قائمة الطلاب</h3>
+              <input id="studentSearch" class="search-input" type="search" placeholder="ابحث باسم الطالب أو الصف" />
+            </div>
+            <div id="studentsList" class="list-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="curricula" class="section">
+        <div class="content-grid two-columns">
+          <div class="card">
+            <div class="card-head">
+              <h3>إضافة / تعديل منهج</h3>
+              <span class="badge">مرن وقابل للتوسعة</span>
+            </div>
+            <form id="curriculumForm" class="form-grid">
+              <input type="hidden" id="curriculumId" />
+              <div class="field">
+                <label for="curriculumTitle">اسم المنهج</label>
+                <input id="curriculumTitle" type="text" placeholder="مثال: Grammar Basics" required />
+              </div>
+              <div class="field">
+                <label for="curriculumGrade">الصف المستهدف</label>
+                <select id="curriculumGrade" required>
+                  <option value="">اختر الصف</option>
+                  <option>الأول المتوسط</option>
+                  <option>الثاني المتوسط</option>
+                  <option>الثالث المتوسط</option>
+                  <option>الأول الثانوي</option>
+                  <option>الثاني الثانوي</option>
+                  <option>الثالث الثانوي</option>
+                </select>
+              </div>
+              <div class="field full-span">
+                <label for="curriculumDescription">وصف المنهج</label>
+                <textarea id="curriculumDescription" rows="3" placeholder="نبذة مختصرة عن أهداف المنهج ومحتواه" required></textarea>
+              </div>
+              <div class="field full-span">
+                <label for="curriculumUnits">الوحدات أو الدروس</label>
+                <textarea id="curriculumUnits" rows="5" placeholder="اكتب كل وحدة أو درس في سطر مستقل" required></textarea>
+              </div>
+              <div class="form-actions full-span">
+                <button type="submit" class="btn btn-primary">حفظ المنهج</button>
+                <button type="button" id="resetCurriculumForm" class="btn btn-secondary">تفريغ النموذج</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>قائمة المناهج</h3>
+              <input id="curriculumSearch" class="search-input" type="search" placeholder="ابحث باسم المنهج أو الصف" />
+            </div>
+            <div id="curriculaList" class="list-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="exercises" class="section">
+        <div class="content-grid two-columns wide-left">
+          <div class="card">
+            <div class="card-head">
+              <h3>مولد التمارين الذكي</h3>
+              <span class="badge success">من نفس المنهج</span>
+            </div>
+            <form id="exerciseForm" class="form-grid">
+              <div class="field">
+                <label for="exerciseCurriculum">اختر المنهج</label>
+                <select id="exerciseCurriculum" required></select>
+              </div>
+              <div class="field">
+                <label for="exerciseUnit">اختر الوحدة</label>
+                <select id="exerciseUnit" required></select>
+              </div>
+              <div class="field">
+                <label for="exerciseType">نوع التمرين</label>
+                <select id="exerciseType" required>
+                  <option value="multiple">اختيار من متعدد</option>
+                  <option value="truefalse">صح / خطأ</option>
+                  <option value="fill">أكمل الفراغ</option>
+                  <option value="mix">مختلط</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="exerciseDifficulty">المستوى</label>
+                <select id="exerciseDifficulty" required>
+                  <option>سهل</option>
+                  <option>متوسط</option>
+                  <option>صعب</option>
+                </select>
+              </div>
+              <div class="field full-span">
+                <label for="exerciseCount">عدد الأسئلة</label>
+                <input id="exerciseCount" type="number" min="3" max="10" value="5" required />
+              </div>
+              <div class="form-actions full-span">
+                <button type="submit" class="btn btn-primary">توليد التمرين</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>التمرين الحالي</h3>
+              <div class="card-head-actions">
+                <button id="printExerciseBtn" class="btn btn-outline btn-sm">طباعة</button>
+                <button id="clearExerciseBtn" class="btn btn-secondary btn-sm">مسح</button>
+              </div>
+            </div>
+            <div id="exerciseOutput" class="exercise-output empty-state-inline">قم باختيار المنهج والوحدة ثم اضغط توليد التمرين</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="reports" class="section">
+        <div class="content-grid two-columns">
+          <div class="card">
+            <div class="card-head">
+              <h3>أفضل الطلاب</h3>
+            </div>
+            <div id="topStudents" class="list-grid"></div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <h3>الطلاب الذين يحتاجون متابعة</h3>
+            </div>
+            <div id="followUpStudents" class="list-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="settings" class="section">
+        <div class="card">
+          <div class="card-head">
+            <h3>إعدادات المنصة</h3>
+          </div>
+          <div class="settings-grid">
+            <div class="setting-item">
+              <h4>الحفظ المحلي</h4>
+              <p>البيانات تُحفظ تلقائيًا داخل المتصفح باستخدام LocalStorage، لذلك الموقع مناسب مباشرة للرفع على GitHub Pages.</p>
+            </div>
+            <div class="setting-item">
+              <h4>النسخة الاحتياطية</h4>
+              <p>يمكنك تصدير البيانات كملف JSON ثم استيرادها لاحقًا في أي جهاز.</p>
+            </div>
+            <div class="setting-item">
+              <h4>التطوير القادم</h4>
+              <p>يمكن لاحقًا ربطه مع Firebase أو Supabase لتسجيل الدخول والمزامنة بين الأجهزة.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
